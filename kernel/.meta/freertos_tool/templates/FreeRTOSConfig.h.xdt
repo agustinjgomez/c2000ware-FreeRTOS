@@ -70,6 +70,20 @@ extern "C" {
 #define configUSE_MALLOC_FAILED_HOOK                `(instance.USE_MALLOC_FAILED_HOOK == true) ? 1:0`
 #define configUSE_DAEMON_TASK_STARTUP_HOOK          `(instance.USE_DAEMON_TASK_STARTUP_HOOK == true) ? 1:0`
 
+#ifdef DEBUG
+extern void __error__(const char *filename, uint32_t line);
+#define configASSERT(expr) do                                                 \
+                     {                                                        \
+                         if(!(expr))                                          \
+                         {                                                    \
+                             __error__(__FILE__, __LINE__);                   \
+                         }                                                    \
+                     }                                                        \
+                     while((_Bool)0)
+#else
+#define configASSERT(expr)
+#endif
+
 // Run time statistics related configurations
 #define configGENERATE_RUN_TIME_STATS               `(instance.GENERATE_RUN_TIME_STATS == true) ? 1:0`
 #define configUSE_TRACE_FACILITY                    `(instance.USE_TRACE_FACILITY == true) ? 1:0`
